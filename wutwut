@@ -1,0 +1,34 @@
+
+
+docker run --name hit -p 8080:6901 -e RESOLUTION=1920x1080 gorotan/wutdis
+docker exec -u 0 -it hit bash -c 'cp /usr/share/applications/brave-browser.desktop /home/headless/Desktop/ && echo -e "[Desktop Entry]\nVersion=1.0\nType=Application\nName=Burp Suite\nExec=/usr/local/BurpSuiteCommunity/BurpSuiteCommunity\nIcon=utilities-terminal\nTerminal=false\nStartupNotify=true" > /home/headless/Desktop/burp.desktop && chmod +x /home/headless/Desktop/*.desktop && chown -R headless:$(id -gn headless) /home/headless/Desktop/'
+docker exec -it hit bash -c 'pkill -9 -f brave || true && rm -rf ~/.config/BraveSoftware/Brave-Browser/Singleton* && brave-browser --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-software-rasterizer'
+
+
+
+
+
+
+
+
+
+
+
+--------------------------------
+docker run --name hit -p 8080:80 -e RESOLUTION=1920x1080 gorotan/wutdis
+docker exec -it hit bash -c 'wget "https://portswigger.net/burp/releases/startdownload?product=community&type=Linux" -O burpsuite_community_linux.sh && chmod +x burpsuite_community_linux.sh && ./burpsuite_community_linux.sh'
+docker exec -it hit bash -c 'sudo apt-get update && sudo apt-get install -y curl && sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg && echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main" | sudo tee /etc/apt/sources.list.d/brave-browser-release.list && sudo apt-get update && sudo apt-get install -y brave-browser'
+brave-browser --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-software-rasterizer
+
+docker run --name hit -p 8080:80 -e RESOLUTION=1920x1080 -e VNC_PASS=yourpassword jmeiracorbal/lxde-novnc
+
+docker run --name hit -p 8080:6901 -e RESOLUTION=1920x1080 gorotan/wutdis
+
+docker run --name hit -p 8080:80 -e RESOLUTION=1920x1080 accetto/xubuntu-vnc-novnc
+
+docker run --name hit -p 8080:6080 -e RESOLUTION=1920x1080 -e VNC_PASS=yourpassword jmeiracorbal/lxde-novnc
+
+docker commit hit <your_dockerhub_username>/<image_name>:latest
+docker commit hit gorotan/wutdis:latest
+docker login
+docker push <your_dockerhub_username>/<image_name>:latest
