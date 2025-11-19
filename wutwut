@@ -1,10 +1,16 @@
 
-
+docker load < ~/hit.tar
 docker run --name hit -p 8080:6901 -e RESOLUTION=1920x1080 gorotan/wutdis
+
 docker exec -u 0 -it hit bash -c 'cp /usr/share/applications/brave-browser.desktop /home/headless/Desktop/ && echo -e "[Desktop Entry]\nVersion=1.0\nType=Application\nName=Burp Suite\nExec=/usr/local/BurpSuiteCommunity/BurpSuiteCommunity\nIcon=utilities-terminal\nTerminal=false\nStartupNotify=true" > /home/headless/Desktop/burp.desktop && chmod +x /home/headless/Desktop/*.desktop && chown -R headless:$(id -gn headless) /home/headless/Desktop/'
-docker exec -it hit bash -c 'pkill -9 -f brave || true && rm -rf ~/.config/BraveSoftware/Brave-Browser/Singleton* && brave-browser --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-software-rasterizer'
+pkill -9 -f brave || true && rm -rf ~/.config/BraveSoftware/Brave-Browser/Singleton*
+brave-browser --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-software-rasterizer
 
 
+
+
+
+docker save gorotan/wutdis > ~/hit.tar
 
 
 
